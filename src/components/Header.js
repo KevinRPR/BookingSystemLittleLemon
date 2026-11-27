@@ -17,13 +17,13 @@ const Header = () => {
                         <p>
                             We are a family owned Mediterranian restaurant, focused on traditional recipies servred with a modern twist. 
                         </p>
-                        <Link to= "/booking"><button aria-label='On Click'>Reserve Table</button></Link>
+                        <Link to= "/booking"><button>Reserve Table</button></Link>
                        
                     </div>
 
 
                     <div className='banner-img'> 
-                        <img src={bannerImg} alt='banner image'/>
+                        <img src={bannerImg} alt='Little Lemon restaurant dish'/>
                     </div>
                 </section>
             </header>

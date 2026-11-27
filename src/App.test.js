@@ -1,30 +1,34 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { BrowserRouter } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import BookingForm from './components/BookingForm';
-import Header from './components/Header';
 
-test('Renders the Header heading', () => {
-    render(<BrowserRouter><App /></BrowserRouter>);
-    const headingElement = screen.getByText("Reserve Table");
-    expect(headingElement).toBeInTheDocument();
+test('opens the booking form from the home page', () => {
+  render(<MemoryRouter><App /></MemoryRouter>);
+  fireEvent.click(screen.getByRole('button', { name: /reserve table/i }));
+  expect(screen.getByLabelText(/choose date/i)).toBeRequired();
+  expect(screen.getByLabelText(/choose time/i)).toBeRequired();
+});
 
-    const reserveButton = screen.getByRole("button");
-    fireEvent.click(reserveButton);
+test('requests availability for a changed date', () => {
+  const dispatch = jest.fn();
+  render(<BookingForm availableTimes={['18:00']} dispatch={dispatch} submitForm={jest.fn()} />);
+  fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: '2026-12-15' } });
+  expect(dispatch).toHaveBeenCalledWith({ date: new Date('2026-12-15') });
+});
 
-    const headingElementNew = screen.getByText("Choose Date");
-    expect(headingElementNew).toBeInTheDocument();
-})
+test('submits the completed reservation', () => {
+  const submitForm = jest.fn();
+  render(<BookingForm availableTimes={['18:00']} dispatch={jest.fn()} submitForm={submitForm} />);
+  fireEvent.change(screen.getByLabelText(/choose date/i), { target: { value: '2026-12-15' } });
+  fireEvent.change(screen.getByLabelText(/choose time/i), { target: { value: '18:00' } });
+  fireEvent.change(screen.getByLabelText(/number of guests/i), { target: { value: '2' } });
+  fireEvent.change(screen.getByLabelText(/occasion/i), { target: { value: 'Birthday' } });
+  fireEvent.click(screen.getByRole('button', { name: /submit/i }));
+  expect(submitForm).toHaveBeenCalledWith({ date: '2026-12-15', times: '18:00', guests: '2', occ: 'Birthday' });
+});
 
-test('Initialize/Update Times', () => {
-  render(<BrowserRouter><App /></BrowserRouter>);
-  const reserveButton = screen.getByRole("button");
-  fireEvent.click(reserveButton);
-
-  const testTime = []
-  // userEvent.selectOptions(screen.getByLabelText("Choose Time"),screen.getByRole('option', { name: testTime}))
-  // expect(screen.getByRole('option', { name: testTime}).selected).toBe(true);
-
-
-})
+test('shows when no times are available', () => {
+  render(<BookingForm availableTimes={[]} dispatch={jest.fn()} submitForm={jest.fn()} />);
+  expect(screen.getByRole('option', { name: 'No available times' })).toBeDisabled();
+});
