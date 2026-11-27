@@ -1,15 +1,50 @@
-# Little Lemon Booking Website
+# Little Lemon · Table booking
 
-## Project Description
-This project was created during Meta's Coursera Front-End Development course. This website was the culmuniation of the Front-End Development Track.
+A React restaurant website with a table reservation flow, built as part of Meta's Front-End Developer course on Coursera.
 
-This website showcased implementing a booking application on the Little Lemon Website. This was created with React Components to show an understanding of utilizing React for creating the website. This also features utilzing API calls.
+![Little Lemon booking interface](src/images/github-cover.png)
 
-Please note: the only functionality working on this website besides the design is the Reserve a Table function.
+## Booking flow
 
-## Screenshots
-Here are some screeenshots of the application showcasing the Booking functionality.
+1. Open **Reserve Table** from the home page.
+2. Choose a date and one of the available times.
+3. Enter the number of guests and the occasion.
+4. Submit the form to reach the confirmation page.
 
-![little lemon website table booking](/src/images/github-cover.png)
+Availability is generated locally from the selected date. Submission is simulated: this project has no restaurant backend, persistent reservations or real availability service.
 
+## Implementation
 
+- React Router handles home, booking and confirmation routes.
+- `Main.js` uses a reducer to update available times when the date changes.
+- `BookingForm.js` manages form values and passes a completed reservation to its parent.
+- Labelled inputs and native required fields provide the basic form interaction.
+
+## Run locally
+
+Use Node.js 22 and npm.
+
+```bash
+npm ci
+npm start
+```
+
+```bash
+npm test -- --watchAll=false
+npm run build
+```
+
+GitHub Actions checks tests and compilation. Tests exercise navigation to the booking form, date changes and form submission.
+
+## Structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/components/Main.js` | Routes, availability and submission |
+| `src/components/BookingForm.js` | Reservation form |
+| `src/components/ConfirmedBooking.js` | Confirmation screen |
+| `src/App.test.js` | Booking interaction tests |
+
+## En español
+
+Proyecto formativo de reservas para Little Lemon. La parte funcional es el recorrido de reserva; las demás secciones presentan el restaurante. Los horarios y el envío se simulan en el navegador.
